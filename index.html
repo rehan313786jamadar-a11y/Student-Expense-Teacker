@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Student Expense Tracker</h1>
+            <p>Manage your money. Build better habits.</p>
+        </div>
+        <div class="logo">SET</div>
+    </header>
+
+    <section class="budget-box">
+        <div>
+            <h3>Monthly Budget</h3>
+            <p>Set your spending limit</p>
+        </div>
+        <div class="budget-input">
+            <span>₹</span>
+            <input type="number" id="budgetInput"
+                   placeholder="Enter budget" min="0">
+            <button onclick="saveBudget()">Save</button>
+        </div>
+        <div class="progress-bg">
+            <div id="budgetProgress"></div>
+        </div>
+        <p id="budgetText">Set your monthly budget</p>
+    </section>
+
+    <section class="summary">
+
+        <div class="card balance">
+            <p>Total Balance</p>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+        <div class="card income">
+            <p>Total Income</p>
+            <h2 id="income">₹0</h2>
+        </div>
+
+        <div class="card expense">
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0</h2>
+        </div>
+
+    </section>
+
+    <section class="main-content">
+
+        <div class="form-box">
+            <h2>Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label>Transaction Type</label>
+                <select id="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Description</label>
+                <input type="text" id="description"
+                       placeholder="e.g. Lunch" required maxlength="60">
+
+                <label>Amount (₹)</label>
+                <input type="number" id="amount"
+                       placeholder="Enter amount" min="0.01"
+                       step="0.01" required>
+
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit" class="add-btn">
+                    + Add Transaction
+                </button>
+
+            </form>
+        </div>
+
+        <div class="history-box">
+            <h2>Transaction History</h2>
+
+            <select id="filter" onchange="renderTransactions()">
+                <option value="all">All Transactions</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+            </select>
+
+            <div id="transactionList">
+                <p class="empty">No transactions yet.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="category-box">
+        <h2>Expense Categories</h2>
+        <div id="categorySummary"></div>
+    </section>
+
+    <footer>
+        <p>Student Expense Tracker © 2026 | College Mini Project</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
